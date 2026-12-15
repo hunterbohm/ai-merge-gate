@@ -7,6 +7,10 @@
     "ai-merge-gate": "./gate.sh"
   },
   "scripts": {
+    "typecheck": "tsc --allowJs --checkJs --noEmit --module nodenext --target es2022 verify-render.mjs",
+    "lint": "for file in *.sh checks/*.sh example/*.sh .claude/hooks/*.sh test/*.sh; do bash -n \"$file\" || exit 1; done && node --check verify-render.mjs",
+    "test": "bash test/scans.sh",
+    "build": "npm pack --pack-destination \"$(mktemp -d)\"",
     "gate": "./gate.sh",
     "demo": "bash ./example/run-demo.sh"
   },
@@ -15,6 +19,8 @@
   "author": "Hunter Bohm (https://hunterbohm.me)",
   "homepage": "https://hunterbohm.me",
   "devDependencies": {
-    "playwright": "^1.49.0"
+    "@types/node": "22.18.0",
+    "playwright": "^1.49.0",
+    "typescript": "5.9.3"
   }
 }
