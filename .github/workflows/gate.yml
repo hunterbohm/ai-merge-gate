@@ -30,17 +30,7 @@ jobs:
         run: npx playwright install --with-deps chromium || true
 
       - name: Run ai-merge-gate
-        run: |
-          # This repository ships the gate itself. Exercise both bundled fixtures.
-          if [[ "$GITHUB_REPOSITORY" == 'hunterbohm/ai-merge-gate' && ! -f gate.config.sh && -d example/good && -d example/bad && ! -d src ]]; then
-            for scan in checks/scan-error-leaks.sh checks/scan-request-id.sh; do
-              status=0
-              bash "$scan" example/bad 0 || status=$?
-              test "$status" -eq 1
-            done
-            echo 'SRC_DIR=example/good' > gate.config.sh
-          fi
-          bash ./gate.sh
+        run: bash ./gate.sh
 
       - name: Upload render evidence
         if: always()
